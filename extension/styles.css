@@ -1,0 +1,332 @@
+/* ============================================
+   Gov-Flip Chrome Extension Styles
+   Scandinavian-inspired: clean, quiet, functional
+   ============================================ */
+
+:root {
+  --gf-bg: #FAFAF8;
+  --gf-surface: #F2F0EB;
+  --gf-text: #1A1A1A;
+  --gf-text-secondary: #7A7A72;
+  --gf-border: #E4E2DC;
+  --gf-accent: #2D5A3D;
+  --gf-accent-light: #EEF4F0;
+  --gf-negative: #8B3A3A;
+  --gf-negative-light: #F5EEEE;
+  --gf-neutral: #5C5C56;
+  --gf-radius: 10px;
+  --gf-font: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* ============================================
+   Results Card
+   ============================================ */
+
+.gf-card {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  width: 340px;
+  background: var(--gf-bg);
+  border: 1px solid var(--gf-border);
+  border-radius: var(--gf-radius);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  z-index: 2147483647;
+  font-family: var(--gf-font);
+  font-size: 13px;
+  color: var(--gf-text);
+  overflow: hidden;
+  animation: gf-fade-in 0.25s ease-out;
+}
+
+@keyframes gf-fade-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card Header */
+.gf-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--gf-border);
+}
+
+.gf-card-title {
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--gf-text-secondary);
+  margin: 0;
+}
+
+.gf-card-close {
+  background: none;
+  border: none;
+  color: var(--gf-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+.gf-card-close:hover {
+  color: var(--gf-text);
+}
+
+/* Card Body */
+.gf-card-body {
+  padding: 20px;
+}
+
+/* Item Name */
+.gf-item-name {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 20px 0;
+  color: var(--gf-text);
+  line-height: 1.4;
+}
+
+/* Profit Hero */
+.gf-profit-hero {
+  text-align: center;
+  padding: 20px 16px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.gf-profit-hero.positive {
+  background: var(--gf-accent-light);
+}
+
+.gf-profit-hero.negative {
+  background: var(--gf-negative-light);
+}
+
+.gf-profit-hero.neutral {
+  background: var(--gf-surface);
+}
+
+.gf-profit-label {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--gf-text-secondary);
+  margin-bottom: 6px;
+}
+
+.gf-profit-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.gf-profit-value.positive {
+  color: var(--gf-accent);
+}
+
+.gf-profit-value.negative {
+  color: var(--gf-negative);
+}
+
+.gf-profit-value.neutral {
+  color: var(--gf-neutral);
+}
+
+/* Breakdown Rows */
+.gf-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 20px;
+}
+
+.gf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gf-border);
+}
+
+.gf-row:last-child {
+  border-bottom: none;
+}
+
+.gf-row-label {
+  font-size: 13px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-row-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gf-text);
+}
+
+.gf-row-value.deduction {
+  color: var(--gf-negative);
+}
+
+.gf-row-value.accent {
+  color: var(--gf-accent);
+}
+
+/* Meta Footer */
+.gf-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--gf-text-secondary);
+  padding-top: 16px;
+  border-top: 1px solid var(--gf-border);
+}
+
+.gf-confidence {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gf-confidence-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.gf-confidence-high { background: var(--gf-accent); }
+.gf-confidence-medium { background: #B8860B; }
+.gf-confidence-low { background: var(--gf-negative); }
+
+/* ============================================
+   Scan Button
+   ============================================ */
+
+.gf-scan-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: var(--gf-accent);
+  color: #fff;
+  font-family: var(--gf-font);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(45, 90, 61, 0.2);
+  z-index: 2147483646;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.gf-scan-btn:hover {
+  background: #234A30;
+  box-shadow: 0 4px 16px rgba(45, 90, 61, 0.3);
+}
+
+.gf-scan-btn:active {
+  background: #1C3D27;
+}
+
+.gf-scan-btn:disabled {
+  background: #B5B5AE;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.gf-scan-btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ============================================
+   Loading State
+   ============================================ */
+
+.gf-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: var(--gf-text-secondary);
+}
+
+.gf-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--gf-border);
+  border-top-color: var(--gf-accent);
+  border-radius: 50%;
+  animation: gf-spin 0.8s linear infinite;
+  margin-bottom: 14px;
+}
+
+@keyframes gf-spin {
+  to { transform: rotate(360deg); }
+}
+
+.gf-loading-text {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================
+   Error State
+   ============================================ */
+
+.gf-error {
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.gf-error-icon {
+  font-size: 24px;
+  margin-bottom: 10px;
+  opacity: 0.6;
+}
+
+.gf-error-message {
+  color: var(--gf-negative);
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.gf-retry-btn {
+  padding: 8px 18px;
+  background: var(--gf-surface);
+  color: var(--gf-text);
+  border: 1px solid var(--gf-border);
+  border-radius: 6px;
+  font-family: var(--gf-font);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.gf-retry-btn:hover {
+  background: var(--gf-border);
+}
+
+/* ============================================
+   No Data State
+   ============================================ */
+
+.gf-no-data {
+  text-align: center;
+  padding: 20px;
+  color: var(--gf-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
